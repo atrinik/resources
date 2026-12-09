@@ -60,5 +60,14 @@ tag, source commit, asset URL, and SHA-256 digest.
 
 Validation runs directly on `ubuntu-24.04` and installs actionlint 1.7.9 from
 its SHA-256-pinned upstream archive. Release automation uses the immutable
-GitHub-owned setup-node v7 action with Node 24.18.1; it does not depend on a
-private organization container package.
+GitHub-owned setup-node v7 action with Node 26.13.1, the minimum the
+semantic-release engine supports; it does not depend on a private
+organization container package.
+
+`npm run release` runs semantic-release's engine, `@semantic-release/core`,
+through `scripts/release/run.mjs` with only the plugins in `.releaserc.json`.
+The `semantic-release` wrapper package is not installed: it would add the npm
+CLI for its unused default npm plugin, along with the dependencies bundled in
+npm, which `overrides` cannot patch. The plugins still declare
+`semantic-release` as a peer, so `.npmrc` sets `legacy-peer-deps` to keep npm
+from installing it.
